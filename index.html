@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en-TH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📋 Worksheet – Lesson 1.2 | Comparing & Ordering Numbers</title>
+    <style>
+        :root {
+            --navy: #1B2A4A;
+            --navy-light: #253D5B;
+            --gold: #B8973E;
+            --cream: #FDF8F0;
+            --white: #FFFFFF;
+            --soft-gray: #F5F1EB;
+            --border: #D5C9B5;
+            --accent-green: #5A8F6A;
+            --accent-red: #C1554B;
+            --shadow: 0 6px 24px rgba(27, 42, 74, 0.08);
+            --shadow-lg: 0 14px 44px rgba(27, 42, 74, 0.12);
+            --radius: 14px;
+            --radius-sm: 8px;
+            --transition: 0.25s ease;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Times New Roman', 'Baskerville', 'Georgia', 'TH Sarabun New', 'Angsana New', serif;
+            background: linear-gradient(175deg, #FDF8F0 0%, #F7EFE2 30%, #EDE3D3 100%);
+            color: #2C2416; line-height: 1.7; min-height: 100vh; padding: 0; font-size: 16px;
+        }
+        .top-ribbon {
+            background: linear-gradient(135deg, #1B2A4A 0%, #253D5B 50%, #1B2A4A 100%);
+            color: #FDF8F0; text-align: center; padding: 10px 22px; font-size: 0.85rem;
+            letter-spacing: 1.2px; text-transform: uppercase; border-bottom: 3px solid #B8973E; font-weight: 700;
+        }
+        .top-ribbon span { color: #E8CF8C; }
+        .main-container { max-width: 1000px; margin: 0 auto; padding: 20px 24px 40px; }
+        .hero-card {
+            background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+            padding: 24px 28px 18px; margin-bottom: 22px; border-left: 7px solid #B8973E; position: relative;
+        }
+        .hero-card::after {
+            content: ''; position: absolute; top: -40px; right: -40px; width: 140px; height: 140px;
+            background: radial-gradient(circle, rgba(184,151,62,0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none;
+        }
+        .badge { display: inline-block; background: #F0E8D5; color: #6B4F1D; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; }
+        .hero-card h1 { font-size: 1.9rem; color: #1B2A4A; margin: 4px 0 2px; position: relative; z-index: 1; }
+        .hero-card .sub { font-size: 1rem; color: #5A4A2F; position: relative; z-index: 1; }
+        .info-bar {
+            display: flex; flex-wrap: wrap; gap: 16px; background: var(--white); border-radius: 60px;
+            padding: 10px 22px; box-shadow: var(--shadow); margin-bottom: 20px; align-items: center;
+        }
+        .name-date { display: flex; flex-wrap: wrap; gap: 16px; flex:1; }
+        .name-date label { font-weight:700; color:#1B2A4A; margin-right:4px; }
+        .name-date input { padding:8px 14px; border-radius:20px; border:2px solid #D5C9B5; font-family:'Times New Roman',serif; font-size:0.9rem; background:#FDFAF5; transition:var(--transition); }
+        .name-date input:focus { outline:none; border-color:#B8973E; box-shadow:0 0 0 3px rgba(184,151,62,0.1); }
+        .timer-box {
+            display:flex; align-items:center; gap:8px; background:#1B2A4A; color:#FDF8F0; padding:9px 18px;
+            border-radius:30px; font-weight:700; font-size:1.3rem; letter-spacing:1px; font-family:'Times New Roman','Courier New',monospace;
+        }
+        .timer-box.warning { background:#C1554B; animation: pulse 0.7s infinite; }
+        @keyframes pulse { 0%,100%{ box-shadow:0 0 0 0 rgba(193,85,75,0.5); } 50%{ box-shadow:0 0 0 20px rgba(193,85,75,0); } }
+        .btn {
+            display:inline-block; padding:10px 24px; border-radius:30px; font-family:'Times New Roman',serif;
+            font-size:0.9rem; font-weight:700; letter-spacing:0.4px; cursor:pointer; border:none; transition:var(--transition);
+        }
+        .btn-primary { background:#1B2A4A; color:#FDF8F0; box-shadow:0 4px 14px rgba(27,42,74,0.3); }
+        .btn-primary:hover { background:#253D5B; transform:translateY(-2px); }
+        .btn-gold { background:#B8973E; color:#FDF8F0; box-shadow:0 4px 14px rgba(184,151,62,0.3); }
+        .btn-gold:hover { background:#C9A84E; }
+        .btn-outline { background:transparent; border:2px solid #1B2A4A; color:#1B2A4A; }
+        .btn-outline:hover { background:#1B2A4A; color:#FDF8F0; }
+        .btn:disabled { opacity:0.5; pointer-events:none; }
+        .worksheet-section {
+            background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow-lg);
+            padding:22px 26px; margin-bottom:22px; border-top:5px solid #B8973E;
+        }
+        .section-title {
+            font-size:1.3rem; color:#1B2A4A; border-bottom:2px solid #D5C9B5; padding-bottom:6px; margin-bottom:14px;
+            display:flex; align-items:center; gap:8px;
+        }
+        .question-block { margin-bottom:16px; }
+        .q-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:4px; }
+        .q-num { font-weight:700; color:#1B2A4A; min-width:28px; }
+        .q-text { font-weight:600; }
+        .q-thai { color:#5A4A2F; font-size:0.9rem; }
+        .options-row { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:4px; margin-left:30px; }
+        .options-row label { cursor:pointer; padding:5px 12px; background:#F5F1EB; border-radius:16px; font-size:0.9rem; transition:var(--transition); border:2px solid transparent; display:inline-flex; align-items:center; gap:4px; }
+        .options-row label:hover { background:#E9E2D4; border-color:#B8973E; }
+        .options-row input[type="radio"] { accent-color:#1B2A4A; width:14px; height:14px; }
+        .short-answer input {
+            padding:7px 12px; border-radius:16px; border:2px solid #D5C9B5; font-family:'Times New Roman',serif;
+            font-size:0.9rem; width:180px; background:#FDFAF5; margin-left:30px; transition:var(--transition);
+        }
+        .short-answer input:focus { outline:none; border-color:#B8973E; }
+        .results-panel {
+            background:#FFFDF7; border-radius:var(--radius); padding:24px; border:2px solid #B8973E;
+            margin-top:20px; display:none;
+        }
+        .results-panel.show { display:block; animation: fadeUp 0.4s ease; }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(14px);} to{opacity:1;transform:translateY(0);} }
+        .score-big { font-size:2.8rem; font-weight:700; color:#1B2A4A; text-align:center; }
+        .analysis-box { margin:14px 0; }
+        .strength { color:#3D6B45; font-weight:700; }
+        .weakness { color:#C1554B; font-weight:700; }
+        .improve { color:#B8973E; font-weight:700; }
+        table.analysis-table { width:100%; border-collapse:collapse; margin:10px 0; font-size:0.85rem; }
+        table.analysis-table th { background:#1B2A4A; color:#fff; padding:6px; border:1px solid #1B2A4A; }
+        table.analysis-table td { padding:6px; border:1px solid #D5C9B5; }
+    </style>
+</head>
+<body>
+<div class="top-ribbon">📋 Worksheet · Lesson 1.2 Comparing & Ordering &nbsp;|&nbsp; <span>Grade 5 · MA 1.1</span></div>
+<div class="main-container">
+    <div class="hero-card">
+        <span class="badge">📘 Bilingual · 30 Questions · 25 min</span>
+        <h1>Comparing & Ordering Numbers – Worksheet</h1>
+        <p class="sub">ใบงาน – การเปรียบเทียบและเรียงลำดับจำนวน</p>
+    </div>
+
+    <div class="info-bar">
+        <div class="name-date">
+            <label>👤 Name / ชื่อ:</label>
+            <input type="text" id="studentName" placeholder="Your name">
+            <label>📅 Date / วันที่:</label>
+            <input type="text" id="studentDate" placeholder="DD/MM/YYYY">
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-weight:700;">⏱️</span>
+            <span class="timer-box" id="timerDisplay">25:00</span>
+            <button class="btn btn-primary" id="startBtn" onclick="startWorksheet()">▶ Start</button>
+        </div>
+    </div>
+
+    <div id="worksheetContent" style="display:none;">
+        <!-- PART A: MCQs -->
+        <div class="worksheet-section">
+            <div class="section-title">📝 PART A: MULTIPLE CHOICE (15 marks) / ส่วน ก: แบบเลือกตอบ</div>
+            <div id="mcqContainer"></div>
+        </div>
+        <!-- PART B: Short Answer -->
+        <div class="worksheet-section">
+            <div class="section-title">✏️ PART B: SHORT ANSWER (15 marks) / ส่วน ข: ตอบสั้นๆ</div>
+            <div id="shortContainer"></div>
+        </div>
+        <div style="text-align:center; margin:20px 0;">
+            <button class="btn btn-gold" id="submitBtn" onclick="submitWorksheet()">✅ Submit Worksheet / ส่งคำตอบ</button>
+        </div>
+    </div>
+
+    <div class="results-panel" id="resultsPanel">
+        <h3 style="text-align:center;">📊 Grading Report</h3>
+        <div class="score-big" id="scoreDisplay">0/30</div>
+        <div style="text-align:center; font-size:1.2rem;" id="percentDisplay">0%</div>
+        <div class="analysis-box" id="analysisArea"></div>
+        <div style="text-align:center; margin-top:16px;">
+            <button class="btn btn-gold" onclick="downloadReport()">📥 Download Word Report (.doc)</button>
+            <button class="btn btn-outline" onclick="resetWorksheet()" style="margin-left:8px;">🔄 Retake</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ── Question definitions ──
+    const mcqQuestions = [
+        {id:1, en:"Which symbol means 'greater than'? / สัญลักษณ์ไหนหมายถึง 'มากกว่า'?", opts:["<",">","=","≠"], ans:1},
+        {id:2, en:"Compare: 7,845 ___ 7,854", opts:[">","<","=","None"], ans:1},
+        {id:3, en:"Which is ascending? / ชุดใดเรียงน้อยไปมาก?", opts:["9,5,3,1","1,3,5,9","5,1,9,3","3,9,1,5"], ans:1},
+        {id:4, en:"Which is descending? / ชุดใดเรียงมากไปน้อย?", opts:["2,4,6,8","8,6,4,2","4,8,2,6","6,2,8,4"], ans:1},
+        {id:5, en:"Smallest 4-digit number? / จำนวน 4 หลักที่น้อยสุด?", opts:["999","1,000","9,999","10,000"], ans:1},
+        {id:6, en:"Largest 4-digit number? / จำนวน 4 หลักที่มากสุด?", opts:["9,000","9,999","10,000","99,999"], ans:1},
+        {id:7, en:"Compare 123,456 and 123,465. Which is true?", opts:[">","<","=","Cannot tell"], ans:1},
+        {id:8, en:"On a number line, smaller numbers are on the…?", opts:["Right","Left","Middle","Top"], ans:1},
+        {id:9, en:"Which number is between 500 and 600?", opts:["450","550","650","750"], ans:1},
+        {id:10, en:"If A=789, B=798, C=879, which is the LARGEST?", opts:["A","B","C","Equal"], ans:2},
+        {id:11, en:"Place value of 6 in 67,891?", opts:["Tens","Hundreds","Thousands","Ten-thousands"], ans:3},
+        {id:12, en:"Which has the MOST digits?", opts:["9,999","10,000","999","99,999"], ans:1},
+        {id:13, en:"Compare: 1,000,000 ___ 999,999", opts:[">","<","=","≠"], ans:0},
+        {id:14, en:"Mom buys mango at ฿85 and apple at ฿58. Which costs more?", opts:["Mango","Apple","Same","Cannot tell"], ans:0},
+        {id:15, en:"What is the alligator trick used for? / เทคนิคจระเข้ใช้ทำอะไร?", opts:["Adding","Comparing","Drawing","Counting"], ans:1}
+    ];
+
+    const shortQuestions = [
+        {id:16, en:"Write the symbol for 'less than'. / เขียนสัญลักษณ์ของ 'น้อยกว่า'", ans:["<"]},
+        {id:17, en:"Write the symbol for 'equal to'. / เขียนสัญลักษณ์ของ 'เท่ากับ'", ans:["="]},
+        {id:18, en:"What word describes order from smallest to largest? / คำใดแปลว่าน้อยไปมาก", ans:["ascending","ascending order","น้อยไปมาก"]},
+        {id:19, en:"What word describes order from largest to smallest? / คำใดแปลว่ามากไปน้อย", ans:["descending","descending order","มากไปน้อย"]},
+        {id:20, en:"Fill in: 45 ___ 54 (Use >, <, =)", ans:["<"]},
+        {id:21, en:"Fill in: 678 ___ 678", ans:["="]},
+        {id:22, en:"Fill in: 1,234 ___ 1,243", ans:["<"]},
+        {id:23, en:"What is the smallest number among: 312, 213, 321, 132?", ans:["132"]},
+        {id:24, en:"What is the largest number among: 555, 545, 554, 553?", ans:["555"]},
+        {id:25, en:"How many digits in 100,000? / 100,000 มีกี่หลัก?", ans:["6","six"]},
+        {id:26, en:"The line used to show order of numbers is called…? / เส้นที่ใช้แสดงลำดับจำนวนเรียกว่า?", ans:["number line","numberline","เส้นจำนวน"]},
+        {id:27, en:"Name the highest place value in 458,920. / ค่าประจำหลักสูงสุดของ 458,920", ans:["hundred thousands","hundred-thousands","hundred thousand","แสน"]},
+        {id:28, en:"Write the symbol that means 'greater than or equal to'. / สัญลักษณ์ 'มากกว่าหรือเท่ากับ'", ans:["≥",">="]},
+        {id:29, en:"If A > B, then B ___ A (Use < or >). / ถ้า A > B แล้ว B ___ A", ans:["<"]},
+        {id:30, en:"Compare: 0 ___ 1 (Use >, <, =)", ans:["<"]}
+    ];
+
+    // ── Skill categories for analysis ──
+    const categoryMap = {
+        1:"Concept Knowledge",2:"Comparison Skill",3:"Ordering Skill",4:"Ordering Skill",
+        5:"Number Sense",6:"Number Sense",7:"Comparison Skill",8:"Number Line & Place Value",
+        9:"Real-Life Application",10:"Comparison Skill",11:"Number Line & Place Value",
+        12:"Number Sense",13:"Comparison Skill",14:"Real-Life Application",15:"Concept Knowledge",
+        16:"Concept Knowledge",17:"Concept Knowledge",18:"Ordering Skill",19:"Ordering Skill",
+        20:"Comparison Skill",21:"Comparison Skill",22:"Comparison Skill",23:"Ordering Skill",
+        24:"Ordering Skill",25:"Number Sense",26:"Number Line & Place Value",27:"Number Line & Place Value",
+        28:"Concept Knowledge",29:"Comparison Skill",30:"Comparison Skill"
+    };
+
+    let timerInterval = null;
+    let timeRemaining = 25 * 60; // 25 minutes
+    let worksheetActive = false;
+    let worksheetSubmitted = false;
+
+    function renderMCQs() {
+        const container = document.getElementById('mcqContainer');
+        container.innerHTML = '';
+        mcqQuestions.forEach(q => {
+            const div = document.createElement('div');
+            div.className = 'question-block';
+            div.id = `q${q.id}`;
+            let html = `<div class="q-line"><span class="q-num">${q.id}.</span><span class="q-text">${q.en}</span></div>`;
+            html += `<div class="options-row">`;
+            q.opts.forEach((opt, idx) => {
+                html += `<label><input type="radio" name="q${q.id}" value="${idx}"> ${String.fromCharCode(65+idx)}. ${opt}</label>`;
+            });
+            html += `</div>`;
+            div.innerHTML = html;
+            container.appendChild(div);
+        });
+    }
+
+    function renderShort() {
+        const container = document.getElementById('shortContainer');
+        container.innerHTML = '';
+        shortQuestions.forEach(q => {
+            const div = document.createElement('div');
+            div.className = 'question-block short-answer';
+            div.id = `q${q.id}`;
+            div.innerHTML = `<div class="q-line"><span class="q-num">${q.id}.</span><span class="q-text">${q.en}</span></div>
+                <input type="text" id="sa${q.id}" placeholder="Your answer">`;
+            container.appendChild(div);
+        });
+    }
+
+    function updateTimer() {
+        const mins = Math.floor(timeRemaining / 60);
+        const secs = timeRemaining % 60;
+        document.getElementById('timerDisplay').textContent = String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0');
+        if (timeRemaining <= 60) document.getElementById('timerDisplay').classList.add('warning');
+        else document.getElementById('timerDisplay').classList.remove('warning');
+    }
+
+    function startWorksheet() {
+        if (worksheetActive || worksheetSubmitted) return;
+        worksheetActive = true;
+        document.getElementById('startBtn').disabled = true;
+        document.getElementById('startBtn').textContent = '⏳ In Progress...';
+        document.getElementById('worksheetContent').style.display = 'block';
+        timeRemaining = 25 * 60;
+        updateTimer();
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            updateTimer();
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                submitWorksheet(true);
+            }
+        }, 1000);
+        renderMCQs();
+        renderShort();
+        document.getElementById('resultsPanel').classList.remove('show');
+    }
+
+    function submitWorksheet(auto = false) {
+        if (!worksheetActive || worksheetSubmitted) return;
+        worksheetSubmitted = true;
+        worksheetActive = false;
+        if (timerInterval) clearInterval(timerInterval);
+        document.getElementById('submitBtn').disabled = true;
+
+        let totalCorrect = 0;
+        const results = [];
+        const catStats = {};
+
+        // Grade MCQs
+        mcqQuestions.forEach(q => {
+            const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+            const isCorrect = selected && parseInt(selected.value) === q.ans;
+            if (isCorrect) totalCorrect++;
+            const cat = categoryMap[q.id] || 'Other';
+            if (!catStats[cat]) catStats[cat] = {correct:0, total:0};
+            catStats[cat].total++;
+            if (isCorrect) catStats[cat].correct++;
+            results.push({
+                id:q.id, type:'MCQ', question:q.en,
+                userAnswer: selected ? q.opts[parseInt(selected.value)] : '(no answer)',
+                correctAnswer: q.opts[q.ans], isCorrect, category:cat
+            });
+            const qDiv = document.getElementById(`q${q.id}`);
+            if (qDiv) {
+                qDiv.style.borderLeft = isCorrect ? '4px solid #5A8F6A' : '4px solid #C1554B';
+                qDiv.style.background = isCorrect ? '#F6FAF6' : '#FDF7F6';
+                qDiv.querySelectorAll('input[type="radio"]').forEach(r=>r.disabled=true);
+            }
+        });
+
+        // Grade Short Answers
+        shortQuestions.forEach(q => {
+            const inputEl = document.getElementById(`sa${q.id}`);
+            const userAns = inputEl ? inputEl.value.trim() : '';
+            let isCorrect = false;
+            for (let valid of q.ans) {
+                if (userAns.toLowerCase() === valid.toLowerCase()) { isCorrect = true; break; }
+            }
+            if (isCorrect) totalCorrect++;
+            const cat = categoryMap[q.id] || 'Other';
+            if (!catStats[cat]) catStats[cat] = {correct:0, total:0};
+            catStats[cat].total++;
+            if (isCorrect) catStats[cat].correct++;
+            results.push({
+                id:q.id, type:'Short', question:q.en,
+                userAnswer: userAns || '(no answer)', correctAnswer: q.ans[0], isCorrect, category:cat
+            });
+            const qDiv = document.getElementById(`q${q.id}`);
+            if (qDiv) {
+                qDiv.style.borderLeft = isCorrect ? '4px solid #5A8F6A' : '4px solid #C1554B';
+                qDiv.style.background = isCorrect ? '#F6FAF6' : '#FDF7F6';
+                if (inputEl) inputEl.disabled = true;
+            }
+        });
+
+        const percent = Math.round((totalCorrect/30)*100);
+        document.getElementById('scoreDisplay').textContent = totalCorrect + ' / 30';
+        document.getElementById('percentDisplay').textContent = percent + '%';
+
+        // Strengths & Weaknesses analysis
+        const strengths = [], weaknesses = [], improve = [];
+        for (let cat in catStats) {
+            const d = catStats[cat];
+            const pct = Math.round((d.correct/d.total)*100);
+            if (pct >= 80) strengths.push({cat, pct, correct:d.correct, total:d.total});
+            else if (pct < 50) weaknesses.push({cat, pct, correct:d.correct, total:d.total});
+            else improve.push({cat, pct, correct:d.correct, total:d.total});
+        }
+        let analysisHTML = '<h4>📈 Strengths & Areas for Improvement</h4>';
+        if (strengths.length) analysisHTML += `<p><span class="strength">✅ Strengths (≥80%):</span> ${strengths.map(s=>`${s.cat} (${s.correct}/${s.total})`).join(', ')}</p>`;
+        if (weaknesses.length) analysisHTML += `<p><span class="weakness">⚠️ Weaknesses (<50%):</span> ${weaknesses.map(w=>`${w.cat} (${w.correct}/${w.total})`).join(', ')}</p>`;
+        if (improve.length) analysisHTML += `<p><span class="improve">📚 Areas to Improve (50–79%):</span> ${improve.map(i=>`${i.cat} (${i.correct}/${i.total})`).join(', ')}</p>`;
+        document.getElementById('analysisArea').innerHTML = analysisHTML;
+
+        document.getElementById('resultsPanel').classList.add('show');
+        document.getElementById('resultsPanel').scrollIntoView({behavior:'smooth'});
+
+        // Store for report
+        window._worksheetReport = {
+            student: document.getElementById('studentName').value.trim() || 'Student',
+            date: document.getElementById('studentDate').value.trim() || new Date().toLocaleDateString('en-GB'),
+            totalCorrect, percent, results, catStats, strengths, weaknesses, improve
+        };
+        if (auto) alert('⏰ Time is up! Worksheet auto-submitted.');
+    }
+
+    function resetWorksheet() {
+        if (timerInterval) clearInterval(timerInterval);
+        worksheetActive = false; worksheetSubmitted = false;
+        timeRemaining = 25*60; updateTimer();
+        document.getElementById('timerDisplay').classList.remove('warning');
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('startBtn').textContent = '▶ Start';
+        document.getElementById('worksheetContent').style.display = 'none';
+        document.getElementById('submitBtn').disabled = false;
+        document.getElementById('resultsPanel').classList.remove('show');
+    }
+
+    window.startWorksheet = startWorksheet;
+    window.submitWorksheet = submitWorksheet;
+    window.resetWorksheet = resetWorksheet;
+
+    // ── Word Report Download ──
+    window.downloadReport = function() {
+        if (!window._worksheetReport) { alert('Please submit the worksheet first.'); return; }
+        const r = window._worksheetReport;
+        let rows = '';
+        r.results.forEach(res => {
+            const bg = res.isCorrect ? '#F0F7F0' : '#FDF5F0';
+            rows += `<tr style="background:${bg};">
+                <td>${res.id}</td><td>${res.question}</td><td>${res.userAnswer}</td><td>${res.correctAnswer}</td>
+                <td>${res.isCorrect?'✅':'❌'}</td><td>${res.category}</td>
+            </tr>`;
+        });
+        const strengthsText = r.strengths.map(s=>`${s.cat} (${s.correct}/${s.total})`).join(', ') || 'None';
+        const weaknessesText = r.weaknesses.map(w=>`${w.cat} (${w.correct}/${w.total})`).join(', ') || 'None';
+        const improveText = r.improve.map(i=>`${i.cat} (${i.correct}/${i.total})`).join(', ') || 'None';
+
+        const doc = `\n<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8"><title>Worksheet Report – Lesson 1.2</title>
+        <style>body{font-family:'Times New Roman',serif;font-size:14px;color:#1B2A4A;padding:20px;}h1{color:#1B2A4A;border-bottom:3px solid #B8973E;}h2{color:#253D5B;}table{border-collapse:collapse;width:100%;margin:12px 0;}th{background:#1B2A4A;color:#fff;padding:7px;border:1px solid #1B2A4A;}td{border:1px solid #ccc;padding:6px;}.box{background:#FFFDF7;border:2px solid #B8973E;padding:12px;margin:10px 0;}</style></head>
+        <body>
+        <h1>📋 Worksheet Report – Lesson 1.2</h1>
+        <p><strong>Student:</strong> ${r.student} | <strong>Date:</strong> ${r.date}</p>
+        <div class="box"><h2>Total Score: ${r.totalCorrect}/30 (${r.percent}%)</h2></div>
+        <div class="box">
+            <h3>Strengths & Improvement Analysis</h3>
+            <p><strong>✅ Strengths (≥80%):</strong> ${strengthsText}</p>
+            <p><strong>⚠️ Weaknesses (<50%):</strong> ${weaknessesText}</p>
+            <p><strong>📚 Areas to Improve (50–79%):</strong> ${improveText}</p>
+        </div>
+        <h2>Item‑wise Analysis</h2>
+        <table><thead><tr><th>#</th><th>Question</th><th>Your Answer</th><th>Correct</th><th>Result</th><th>Skill</th></tr></thead><tbody>${rows}</tbody></table>
+        <p style="text-align:center;margin-top:16px;color:#7A6E5C;"><em>Generated by Worksheet System · MA 1.1 · Grade 5 Bilingual Math</em></p>
+        </body></html>`;
+        const blob = new Blob([doc], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Worksheet_Report_${r.student.replace(/\s+/g,'_')}.doc`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    };
+
+    // Initial timer display
+    updateTimer();
+</script>
+</body>
+</html>
